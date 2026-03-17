@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tejas R | Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:       #080C14;
+  --bg2:      #0D1520;
+  --bg3:      #111927;
+  --accent:   #3B82F6;
+  --accent2:  #60A5FA;
+  --accent3:  #1D4ED8;
+  --text:     #F1F5F9;
+  --muted:    #94A3B8;
+  --border:   rgba(59,130,246,0.15);
+  --card:     rgba(13,21,32,0.85);
+  --glow:     rgba(59,130,246,0.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4;
+}
+
+/* ── CURSOR ── */
+.cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--accent);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .1s,width .3s,height .3s,opacity .3s;
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid rgba(59,130,246,.5);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform .15s ease-out,width .3s,height .3s;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:20px 5%;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(8,12,20,.8);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:all .3s;
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;
+  color:var(--accent);letter-spacing:.02em;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  color:var(--muted);text-decoration:none;font-size:.9rem;
+  font-weight:500;letter-spacing:.04em;text-transform:uppercase;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:1.5px;background:var(--accent);
+  transition:width .3s;
+}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  padding:.55rem 1.4rem;background:var(--accent);
+  color:#fff;border-radius:6px;font-size:.85rem;
+  font-weight:600;text-decoration:none;letter-spacing:.03em;
+  transition:background .2s,transform .2s;
+}
+.nav-cta:hover{background:var(--accent3);transform:translateY(-1px);}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 5% 80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg-circle{
+  position:absolute;
+  border-radius:50%;filter:blur(80px);pointer-events:none;
+}
+.hero-bg-circle.c1{
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(29,78,216,.18) 0%,transparent 70%);
+  top:-100px;right:-100px;
+}
+.hero-bg-circle.c2{
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(59,130,246,.1) 0%,transparent 70%);
+  bottom:0;left:10%;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+  max-width:1200px;margin:0 auto;width:100%;
+  position:relative;z-index:1;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.4rem 1rem;border:1px solid var(--border);
+  border-radius:100px;font-size:.8rem;color:var(--accent2);
+  margin-bottom:1.5rem;
+  background:rgba(59,130,246,.06);
+  animation:fadeUp .6s ease both;
+}
+.hero-badge span{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:.5;transform:scale(1.4);}
+}
+.hero-name{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.05;
+  color:var(--text);letter-spacing:-.02em;
+  animation:fadeUp .6s .1s ease both;
+}
+.hero-name span{color:var(--accent);}
+.hero-role{
+  font-family:'Syne',sans-serif;font-size:clamp(1.1rem,2vw,1.4rem);
+  color:var(--muted);font-weight:600;margin:1rem 0 1.5rem;
+  animation:fadeUp .6s .2s ease both;
+}
+.typed-cursor{color:var(--accent);animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-desc{
+  color:var(--muted);font-size:1rem;line-height:1.8;
+  max-width:480px;animation:fadeUp .6s .3s ease both;
+}
+.hero-btns{
+  display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;
+  animation:fadeUp .6s .4s ease both;
+}
+.btn-primary{
+  padding:.75rem 1.8rem;background:var(--accent);
+  color:#fff;border-radius:8px;font-weight:600;
+  text-decoration:none;font-size:.95rem;
+  transition:all .2s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{background:var(--accent3);transform:translateY(-2px);box-shadow:0 8px 24px var(--glow);}
+.btn-outline{
+  padding:.75rem 1.8rem;border:1.5px solid var(--border);
+  color:var(--text);border-radius:8px;font-weight:500;
+  text-decoration:none;font-size:.95rem;
+  transition:all .2s;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+/* HERO STATS */
+.hero-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;
+  animation:fadeUp .6s .5s ease both;
+}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem 1.6rem;
+  backdrop-filter:blur(10px);
+  transition:border-color .3s,transform .3s;
+  position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(59,130,246,.06) 0%,transparent 60%);
+}
+.stat-card:hover{border-color:rgba(59,130,246,.4);transform:translateY(-3px);}
+.stat-num{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  color:var(--accent);line-height:1;
+}
+.stat-label{color:var(--muted);font-size:.82rem;margin-top:.4rem;font-weight:500;}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ── SECTIONS ── */
+section{padding:100px 5%;position:relative;}
+.section-tag{
+  display:inline-block;font-size:.75rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.8rem;
+}
+.section-title{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.02em;
+  color:var(--text);margin-bottom:1rem;
+}
+.section-desc{color:var(--muted);max-width:560px;font-size:1rem;line-height:1.8;}
+.section-header{margin-bottom:3.5rem;}
+
+/* ── ABOUT ── */
+#about{background:var(--bg2);}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;max-width:1200px;margin:0 auto;
+}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1rem;}
+.about-text p strong{color:var(--text);}
+.about-highlights{
+  display:flex;flex-direction:column;gap:1rem;margin-top:2rem;
+}
+.highlight-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;transition:border-color .3s;
+}
+.highlight-item:hover{border-color:rgba(59,130,246,.4);}
+.highlight-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(59,130,246,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.highlight-text strong{display:block;color:var(--text);font-size:.95rem;}
+.highlight-text span{color:var(--muted);font-size:.82rem;}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg);}
+.skills-container{max-width:1200px;margin:0 auto;}
+.skill-group{margin-bottom:2.5rem;}
+.skill-group-title{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.65rem;}
+.skill-tag{
+  padding:.45rem 1rem;border:1px solid var(--border);
+  border-radius:6px;font-size:.85rem;color:var(--muted);
+  background:var(--bg3);transition:all .2s;cursor:default;
+  font-weight:500;
+}
+.skill-tag:hover{
+  border-color:var(--accent);color:var(--accent);
+  background:rgba(59,130,246,.08);transform:translateY(-2px);
+}
+.skill-tag.featured{
+  border-color:rgba(59,130,246,.3);
+  color:var(--accent2);background:rgba(59,130,246,.1);
+}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg2);}
+.projects-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:1.5rem;max-width:1200px;margin:0 auto;
+}
+.project-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:1.8rem;
+  transition:all .3s;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.project-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.project-card:hover{
+  border-color:rgba(59,130,246,.35);
+  transform:translateY(-5px);
+  box-shadow:0 20px 40px rgba(0,0,0,.3),0 0 0 1px rgba(59,130,246,.1);
+}
+.project-card:hover::before{opacity:1;}
+.project-type{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);
+  margin-bottom:1rem;
+}
+.project-type-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);
+}
+.project-title{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:1.05rem;color:var(--text);margin-bottom:.7rem;
+  line-height:1.3;
+}
+.project-desc{
+  color:var(--muted);font-size:.88rem;line-height:1.7;
+  flex:1;margin-bottom:1.2rem;
+}
+.project-metrics{
+  display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;
+}
+.metric{
+  padding:.28rem .7rem;background:rgba(59,130,246,.1);
+  border:1px solid rgba(59,130,246,.2);border-radius:4px;
+  font-size:.75rem;color:var(--accent2);font-weight:600;
+}
+.project-tech{
+  display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem;
+}
+.tech-tag{
+  padding:.25rem .65rem;background:var(--bg3);
+  border-radius:4px;font-size:.75rem;color:var(--muted);
+}
+.project-links{display:flex;gap:.8rem;}
+.project-link{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.5rem 1rem;border-radius:6px;font-size:.82rem;
+  font-weight:600;text-decoration:none;transition:all .2s;
+}
+.project-link.github{
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);
+  color:var(--accent2);
+}
+.project-link.github:hover{background:rgba(59,130,246,.2);border-color:var(--accent);}
+.project-link.demo{
+  background:var(--accent);color:#fff;
+}
+.project-link.demo:hover{background:var(--accent3);}
+
+/* ── CERTS ── */
+#certifications{background:var(--bg);}
+.certs-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1.2rem;max-width:1200px;margin:0 auto;
+}
+.cert-card{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;
+  transition:all .3s;
+}
+.cert-card:hover{border-color:rgba(59,130,246,.35);transform:translateY(-3px);}
+.cert-issuer{
+  font-size:.75rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;
+}
+.cert-name{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:.95rem;color:var(--text);line-height:1.4;margin-bottom:.4rem;
+}
+.cert-desc{color:var(--muted);font-size:.8rem;line-height:1.6;margin-bottom:.8rem;}
+.cert-date{
+  font-size:.75rem;color:var(--muted);
+  display:flex;align-items:center;gap:.4rem;
+}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--bg2);}
+.exp-container{max-width:800px;margin:0 auto;}
+.exp-item{
+  display:grid;grid-template-columns:140px 1fr;
+  gap:2rem;margin-bottom:3rem;
+  position:relative;
+}
+.exp-item::before{
+  content:'';position:absolute;
+  left:139px;top:8px;bottom:-3rem;
+  width:1px;background:var(--border);
+}
+.exp-item:last-child::before{display:none;}
+.exp-date{
+  color:var(--muted);font-size:.82rem;
+  font-weight:500;padding-top:.1rem;text-align:right;
+}
+.exp-dot{
+  position:absolute;left:134px;top:6px;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--bg2);
+  z-index:1;
+}
+.exp-role{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:1.05rem;color:var(--text);
+}
+.exp-company{color:var(--accent2);font-size:.9rem;margin:.3rem 0 .8rem;}
+.exp-desc{color:var(--muted);font-size:.88rem;line-height:1.8;}
+.exp-bullets{list-style:none;margin-top:.8rem;}
+.exp-bullets li{
+  color:var(--muted);font-size:.88rem;line-height:1.7;
+  padding-left:1.2rem;position:relative;margin-bottom:.4rem;
+}
+.exp-bullets li::before{
+  content:'→';position:absolute;left:0;
+  color:var(--accent);font-size:.8rem;
+}
+.exp-stack{
+  display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;
+}
+.stack-tag{
+  padding:.2rem .6rem;background:rgba(59,130,246,.08);
+  border:1px solid rgba(59,130,246,.15);border-radius:4px;
+  font-size:.73rem;color:var(--accent2);font-weight:500;
+}
+
+/* ── CONTACT ── */
+#contact{
+  background:var(--bg);
+  text-align:center;
+}
+.contact-inner{max-width:600px;margin:0 auto;}
+.contact-inner .section-title{font-size:clamp(2rem,4vw,3rem);}
+.contact-inner .section-desc{margin:0 auto 2.5rem;}
+.contact-links{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;
+  margin-bottom:3rem;
+}
+.contact-link{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.75rem 1.6rem;border:1.5px solid var(--border);
+  border-radius:8px;color:var(--text);text-decoration:none;
+  font-size:.9rem;font-weight:500;
+  transition:all .2s;background:var(--bg3);
+}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+.contact-link svg{width:18px;height:18px;}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:2rem 5%;
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:.82rem;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+.reveal-delay-4{transition-delay:.4s;}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:16px 5%;}
+  .nav-links{display:none;}
+  .hero-grid{grid-template-columns:1fr;gap:3rem;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .exp-item{grid-template-columns:1fr;gap:.5rem;}
+  .exp-item::before{display:none;}
+  .exp-dot{display:none;}
+  .exp-date{text-align:left;}
+  section{padding:70px 5%;}
+}
+
+/* ── ACTIVE NAV ── */
+.nav-links a.active{color:var(--accent);}
+.nav-links a.active::after{width:100%;}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">TR.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:tejas.r2003r@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span></span>
+        Open to work · Bengaluru, India
+      </div>
+      <h1 class="hero-name">Tejas<br/><span>R.</span></h1>
+      <p class="hero-role">
+        <span id="typed"></span><span class="typed-cursor">|</span>
+      </p>
+      <p class="hero-desc">
+        Transforming raw business data into actionable insights. 
+        9+ months internship experience · 8 analytics projects · 
+        Power BI · SQL · Python · Excel.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M13 6l6 6-6 6"/></svg>
+          View Projects
+        </a>
+        <a href="https://linkedin.com/in/tejas128" target="_blank" class="btn-outline">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card reveal">
+        <div class="stat-num">9+</div>
+        <div class="stat-label">Months Internship Experience</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Analytics Projects Built</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-num">24M+</div>
+        <div class="stat-label">Records Analyzed</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Live Deployed ML Apps</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-tag">About Me</div>
+      <h2 class="section-title">Data Analyst.<br/>Problem Solver.</h2>
+      <p>I'm a <strong>Data Analyst fresher</strong> from Bengaluru with a strong foundation in turning complex business data into clear, actionable decisions.</p>
+      <p>During my <strong>9-month internship at Ai Variant</strong>, I built end-to-end ML models, Power BI dashboards, and SQL analytics pipelines on real business datasets. I independently built 5 additional projects across Power BI, SQL, and Excel — self-taught through YouTube and documentation.</p>
+      <p>I completed job simulations with <strong>Deloitte, Tata, and Quantium</strong> via Forage, applying real-world analytics in a corporate context.</p>
+    </div>
+    <div class="about-highlights reveal reveal-delay-2">
+      <div class="highlight-item">
+        <div class="highlight-icon">📊</div>
+        <div class="highlight-text">
+          <strong>Power BI & DAX</strong>
+          <span>4 dashboards · Star Schema · KPI reporting</span>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🗄️</div>
+        <div class="highlight-text">
+          <strong>SQL Analytics</strong>
+          <span>CTEs · Window Functions · Joins · Subqueries</span>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🐍</div>
+        <div class="highlight-text">
+          <strong>Python & ML</strong>
+          <span>Scikit-learn · Pandas · 3 deployed Streamlit apps</span>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">📈</div>
+        <div class="highlight-text">
+          <strong>Excel Analytics</strong>
+          <span>Pivot Tables · Charts · Interactive Dashboards</span>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🎓</div>
+        <div class="highlight-text">
+          <strong>BCA — Cambridge Institute of Technology</strong>
+          <span>Bangalore North University · 2024 · CGPA 7.52</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-container">
+    <div class="section-header reveal">
+      <div class="section-tag">Technical Skills</div>
+      <h2 class="section-title">What I Work With</h2>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">BI & Visualization</div>
+      <div class="skill-tags">
+        <span class="skill-tag featured">Power BI</span>
+        <span class="skill-tag featured">DAX</span>
+        <span class="skill-tag featured">Power Query</span>
+        <span class="skill-tag featured">Tableau</span>
+        <span class="skill-tag">Data Modeling</span>
+        <span class="skill-tag">Star Schema</span>
+        <span class="skill-tag">Dashboard Development</span>
+        <span class="skill-tag">KPI Analysis</span>
+        <span class="skill-tag">Business Intelligence</span>
+        <span class="skill-tag">Data Visualization</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group-title">Programming & Databases</div>
+      <div class="skill-tags">
+        <span class="skill-tag featured">Python</span>
+        <span class="skill-tag featured">SQL</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">NLTK</span>
+        <span class="skill-tag">Matplotlib</span>
+        <span class="skill-tag">Seaborn</span>
+        <span class="skill-tag">R</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">PostgreSQL</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-2">
+      <div class="skill-group-title">Analytics & Methods</div>
+      <div class="skill-tags">
+        <span class="skill-tag">EDA</span>
+        <span class="skill-tag">ETL Pipelines</span>
+        <span class="skill-tag">Statistical Analysis</span>
+        <span class="skill-tag">Data Wrangling</span>
+        <span class="skill-tag">Data Validation</span>
+        <span class="skill-tag">Regression</span>
+        <span class="skill-tag">Classification</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">A/B Testing</span>
+        <span class="skill-tag">Data Storytelling</span>
+        <span class="skill-tag">Predictive Modeling</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-3">
+      <div class="skill-group-title">Tools & Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag featured">Excel</span>
+        <span class="skill-tag">Streamlit</span>
+        <span class="skill-tag">Git & GitHub</span>
+        <span class="skill-tag">Jupyter Notebook</span>
+        <span class="skill-tag">MySQL Workbench</span>
+        <span class="skill-tag">pgAdmin</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">Google Colab</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal" style="max-width:1200px;margin:0 auto 3.5rem;">
+    <div class="section-tag">Portfolio</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-desc">8 end-to-end analytics projects — Power BI dashboards, SQL analysis, Excel analytics, and deployed ML applications.</p>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-type"><span class="project-type-dot"></span>Power BI · Healthcare</div>
+      <h3 class="project-title">Hospital Patient Waitlist Analytics Dashboard</h3>
+      <p class="project-desc">End-to-end Power BI dashboard analyzing hospital waiting list data to support healthcare planning and resource allocation decisions.</p>
+      <div class="project-metrics">
+        <span class="metric">24M+ Records</span>
+        <span class="metric">10.9% YoY ↑</span>
+        <span class="metric">2018–2021</span>
+      </div>
+      <div class="project-tech">
+        <span class="tech-tag">Power BI</span>
+        <span class="tech-tag">DAX</span>
+        <span class="tech-tag">Power Query</span>
+        <span class="tech-tag">Data Modeling</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Tejas128-D/Hospital-Waitlist-PowerBI-Dashboard_Tejas" target="_blank" class="project-link github">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-type"><span class="project-type-dot"></span>Power BI · HR Analytics</div>
+      <h3 class="project-title">HR Workforce Attrition Analytics Dashboard</h3>
+      <p class="project-desc">Business intelligence dashboard identifying employee attrition patterns to enable targeted HR retention strategies.</p>
+      <div class="project-metrics">
+        <span class="metric">Attrition Rate KPI</span>
+        <span class="metric">26–35 High Risk</span>
+      </div>
+      <div class="project-tech">
+        <span class="tech-tag">Power BI</span>
+        <span class="tech-tag">DAX</span>
+        <span class="tech-tag">Power Query</span>
+        <span class="tech-tag">Data Modeling</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Tejas128-D/HR-Analytics-PowerBI-Dashboard" target="_blank" class="project-link github">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-type"><span class="project-type-dot"></span>SQL + Power BI · Sales</div>
+      <h3 class="project-title">Business Sales Analytics Dashboard</h3>
+      <p class="project-desc">End-to-end BI project connecting MySQL directly to Power BI. Built Star Schema, ETL pipeline, and normalized multi-currency sales data for AtliQ Hardware.</p>
+      <div class="project-metrics">
+        <span class="metric">Star Schema</span>
+        <span class="metric">MySQL → Power BI</span>
+        <span class="metric">USD→INR</span>
+      </div>
+      <div class="project-tech">
+        <span class="tech-tag">SQL</span>
+        <span class="tech-tag">Power BI</span>
+        <span class="tech-tag">ETL</span>
+        <span class="tech-tag">DAX</span>
+        <span class="tech-tag">Power Query</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Tejas128-D/business-sales-analytics-dashboard" target="_blank" class="project-link github">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-type"><span class="project-type-dot"></span>SQL · Music Store</div>
+      <h3 class="project-title">Music Store Data Analysis</h3>
+      <p class="project-desc">Analyzed a relational music store database with 8 tables to answer 11 business questions across 3 difficulty levels — Easy, Moderate, and Advanced.</p>
+      <div class="project-metrics">
+        <span class="metric">8 Tables</span>
+        <span class="metric">11 Questions</span>
+        <span class="metric">CTEs + Window Fns</span>
+      </div>
+      <div class="project-tech">
+        <span class="tech-tag">SQL</span>
+        <span class="tech-tag">PostgreSQL</span>
+        <span class="tech-tag">CTEs</span>
+        <span class="tech-tag">ROW_NUMBER()</span>
+        <span class="tech-tag">pgAdmin</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Tejas128-D/music-store-data-analysis-sql" target="_blank" class="project-link github">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-type"><span class="project-type-dot"></span>Excel · Retail Analytics</div>
+      <h3 class="project-title">Vrinda Store Annual Sales Analysis</h3>
+      <p class="project-desc">Interactive Excel dashboard analyzing 2022 sales data. Identified top customer segments and delivered actionable 2023 marketing recommendations.</p>
+      <div class="project-metrics">
+        <span class="metric">Women = 65%</span>
+        <span class="metric">Amazon/Flipkart = 80%</span>
+      </div>
+      <div class="project-tech">
+        <span class="tech-tag">Excel</span>
+        <span class="tech-tag">Pivot Tables</span>
+        <span class="tech-tag">Pivot Charts</span>
+        <span class="tech-tag">Slicers</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Tejas128-D/vrinda-store-sales-analysis-excel" target="_blank" class="project-link github">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-type"><span class="project-type-dot"></span>Python · ML · Live Apps</div>
+      <h3 class="project-title">Machine Learning Analytics Applications</h3>
+      <p class="project-desc">3 end-to-end ML models built during internship at Ai Variant — all deployed as live interactive Streamlit applications.</p>
+      <div class="project-metrics">
+        <span class="metric">96.62% Accuracy</span>
+        <span class="metric">R²=0.818</span>
+        <span class="metric">77.5% CV</span>
+      </div>
+      <div class="project-tech">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Scikit-learn</span>
+        <span class="tech-tag">NLP</span>
+        <span class="tech-tag">TF-IDF</span>
+        <span class="tech-tag">Streamlit</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Tejas128-D" target="_blank" class="project-link github">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://liver-disease-prediction-ml-jflvwxugvewmks6asygmby.streamlit.app/" target="_blank" class="project-link demo">
+          ↗ Live Demo
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal" style="max-width:800px;margin:0 auto 3.5rem;">
+    <div class="section-tag">Experience</div>
+    <h2 class="section-title">Work History</h2>
+  </div>
+  <div class="exp-container">
+    <div class="exp-item reveal">
+      <div class="exp-date">Dec 2024<br/>– Sep 2025</div>
+      <div class="exp-dot"></div>
+      <div class="exp-content">
+        <div class="exp-role">Data Science Intern</div>
+        <div class="exp-company">Ai Variant · Bengaluru (Remote)</div>
+        <ul class="exp-bullets">
+          <li>Analyzed 6,437+ business records using SQL joins, window functions & Python to identify key pricing drivers and business KPIs for stakeholder reporting</li>
+          <li>Built Power BI & Tableau dashboards automating KPI reporting and reducing manual reporting effort for business teams</li>
+          <li>Developed ETL pipelines with data cleaning, validation & feature engineering across structured datasets</li>
+          <li>Built 3 end-to-end ML models — 96.62% accuracy, R²=0.818, 77.5% NLP accuracy — all deployed as live Streamlit apps</li>
+        </ul>
+        <div class="exp-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">SQL</span>
+          <span class="stack-tag">Power BI</span>
+          <span class="stack-tag">Tableau</span>
+          <span class="stack-tag">DAX</span>
+          <span class="stack-tag">Scikit-learn</span>
+          <span class="stack-tag">Streamlit</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item reveal reveal-delay-1">
+      <div class="exp-date">Nov 2023<br/>– Dec 2023</div>
+      <div class="exp-dot"></div>
+      <div class="exp-content">
+        <div class="exp-role">Data Annotator Intern</div>
+        <div class="exp-company">Samsung SEED Lab · Cambridge Institute of Technology</div>
+        <ul class="exp-bullets">
+          <li>Curated and annotated speech datasets via audio tagging, transcription & quality validation for Samsung AI voice recognition</li>
+          <li>Analyzed user behavior patterns and provided UX insights incorporated into active development workflows</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header reveal" style="max-width:1200px;margin:0 auto 3.5rem;">
+    <div class="section-tag">Certifications</div>
+    <h2 class="section-title">Credentials</h2>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-issuer">Deloitte · Forage</div>
+      <div class="cert-name">Data Analytics Job Simulation</div>
+      <div class="cert-desc">Forensic analytics, KPI reporting, dashboard development and business data interpretation in a corporate consulting context.</div>
+      <div class="cert-date">📅 Feb 2026</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-1">
+      <div class="cert-issuer">Tata · Forage</div>
+      <div class="cert-name">Data Visualisation: Empowering Business with Effective Insights</div>
+      <div class="cert-desc">Business data visualizations for TCS; executive-level insights and decision-making reports for senior leadership.</div>
+      <div class="cert-date">📅 2026</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-2">
+      <div class="cert-issuer">Quantium · Forage</div>
+      <div class="cert-name">Data Analytics Job Simulation</div>
+      <div class="cert-desc">Customer analytics, transaction data analysis, benchmark store identification for uplift testing and strategic reporting.</div>
+      <div class="cert-date">📅 2026</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-3">
+      <div class="cert-issuer">ExcelR / Ai Variant</div>
+      <div class="cert-name">Data Science with Python and R</div>
+      <div class="cert-desc">EDA, ETL pipelines, supervised ML, NLP, and model deployment — end-to-end data science workflow.</div>
+      <div class="cert-date">📅 Sep 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-tag">Contact</div>
+      <h2 class="section-title">Let's Work Together</h2>
+      <p class="section-desc">I'm actively looking for Data Analyst, BI Analyst, and Reporting Analyst roles in Bengaluru. Open to full-time, fresher, and associate-level opportunities.</p>
+    </div>
+    <div class="contact-links reveal reveal-delay-1">
+      <a href="mailto:tejas.r2003r@gmail.com" class="contact-link">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        tejas.r2003r@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/tejas128" target="_blank" class="contact-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/tejas128
+      </a>
+      <a href="https://github.com/Tejas128-D" target="_blank" class="contact-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        github.com/Tejas128-D
+      </a>
+      <a href="tel:+918861448443" class="contact-link">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+        +91 88614 48443
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Tejas R · Built with ❤️ · Bengaluru, India</p>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.width='6px'; cursor.style.height='6px';
+    ring.style.width='52px'; ring.style.height='52px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.width='10px'; cursor.style.height='10px';
+    ring.style.width='36px'; ring.style.height='36px';
+  });
+});
+
+// ── TYPED ──
+const roles = ['Data Analyst','BI Analyst','Reporting Analyst','SQL Analyst','Power BI Developer'];
+let ri=0,ci=0,deleting=false,wait=0;
+const typedEl = document.getElementById('typed');
+function type(){
+  const word = roles[ri];
+  if(!deleting){
+    typedEl.textContent = word.slice(0,ci+1);
+    ci++;
+    if(ci===word.length){ deleting=true; wait=60; }
+  } else {
+    if(wait>0){ wait--; setTimeout(type,30); return; }
+    typedEl.textContent = word.slice(0,ci-1);
+    ci--;
+    if(ci===0){ deleting=false; ri=(ri+1)%roles.length; }
+  }
+  setTimeout(type, deleting ? 45 : 90);
+}
+type();
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ── ACTIVE NAV ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{
+    if(window.scrollY >= s.offsetTop-120) current=s.id;
+  });
+  navLinks.forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('href')==='#'+current);
+  });
+});
+
+// ── COUNTER ANIMATION ──
+function animCount(el,target,suffix=''){
+  let start=0;
+  const isFloat = target%1!==0;
+  const step = target/60;
+  const timer = setInterval(()=>{
+    start += step;
+    if(start>=target){
+      el.textContent = isFloat ? target.toFixed(1)+suffix : Math.floor(target)+suffix;
+      clearInterval(timer);
+    } else {
+      el.textContent = isFloat ? start.toFixed(1)+suffix : Math.floor(start)+suffix;
+    }
+  },20);
+}
+const statObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const nums = e.target.querySelectorAll('.stat-num');
+      nums.forEach(n=>{
+        const txt = n.textContent;
+        if(txt==='9+') animCount(n,9,'+');
+        else if(txt==='8') animCount(n,8);
+        else if(txt==='24M+') { n.textContent='24M+'; }
+        else if(txt==='3') animCount(n,3);
+      });
+      statObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.hero-stats').forEach(el=>statObserver.observe(el));
+</script>
+</body>
+</html>
